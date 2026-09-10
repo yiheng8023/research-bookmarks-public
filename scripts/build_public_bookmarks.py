@@ -8,6 +8,8 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+from bookmark_urls import validate_url
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TAXONOMY = ROOT / "data" / "taxonomy.json"
 DEFAULT_SOURCES = ROOT / "data" / "public-sources.json"
@@ -95,7 +97,12 @@ def validate_source(source: dict, categories: dict[str, dict]) -> None:
             raise ValueError(f"source missing {key}: {source!r}")
     if source["category"] not in categories:
         raise ValueError(f"unknown category for {source['id']}: {source['category']}")
+    if source["category"] == "00_workspace_common_entrypoints":
+        raise ValueError(f"workspace is a private projection view: {source['id']}")
+    if any(token in source["title"] for token in ["中国站", "国际站", "国内入口", "国际入口", "海外"]):
+        raise ValueError(f"region label belongs in market_scope, not canonical title: {source['id']}")
     parsed = urlparse(source["url"])
+    validate_url(source["url"], https_only=True)
     if parsed.scheme != "https" or not parsed.netloc:
         raise ValueError(f"public bookmark URL must be https: {source['id']}")
     if source["url"].lower().startswith(LOCAL_URL_PREFIXES):
@@ -116,6 +123,10 @@ def validate_source(source: dict, categories: dict[str, dict]) -> None:
         raise ValueError(f"invalid ownership status: {source['id']}")
     if ownership.get("status") != "needs_review" and not ownership.get("evidence_links"):
         raise ValueError(f"verified ownership lacks evidence: {source['id']}")
+    if ownership.get("status") != "needs_review" and not ownership.get("operator"):
+        raise ValueError(f"verified ownership lacks operator: {source['id']}")
+    if ownership.get("status") == "legal_entity_verified" and not ownership.get("legal_entity"):
+        raise ValueError(f"verified ownership lacks legal entity: {source['id']}")
     if source["url_health"].get("status") not in ALLOWED_HEALTH_STATUS:
         raise ValueError(f"invalid url health status: {source['id']}")
     if not isinstance(source["evidence_links"], list):
@@ -133,6 +144,8 @@ def validate_sources(data: dict, taxonomy: dict) -> list[dict]:
     seen_ids: set[str] = set()
     seen_urls: set[str] = set()
     sources = data.get("sources", [])
+    if data.get("counts", {}).get("public_sources") != len(sources):
+        raise ValueError("public source count does not match catalogue records")
     if len(sources) < 100:
         raise ValueError("public bookmark projection should contain at least 100 sources")
     for source in sources:
@@ -148,6 +161,10 @@ def validate_sources(data: dict, taxonomy: dict) -> list[dict]:
 
 def render_bookmarks(taxonomy: dict, sources: list[dict]) -> str:
     categories = taxonomy_map(taxonomy)
+    scopes_by_title: dict[str, set[str]] = defaultdict(set)
+    for source in sources:
+        scopes_by_title[source["title"]].add(source["market_scope"])
+    region_labels = {"mainland_china": "国内版", "international": "国际版", "global": "全球"}
     by_category: dict[str, list[dict]] = defaultdict(list)
     for source in sources:
         by_category[source["category"]].append(source)
@@ -178,7 +195,10 @@ def render_bookmarks(taxonomy: dict, sources: list[dict]) -> str:
             lines.append(f"            <DT><H3>{html.escape(source_type)}</H3>")
             lines.append("            <DL><p>")
             for source in by_type[source_type]:
-                title = html.escape(source["title"])
+                label = source["title"]
+                if len(scopes_by_title[label]) > 1:
+                    label += "（" + region_labels.get(source["market_scope"], source["market_scope"]) + "）"
+                title = html.escape(label)
                 url = html.escape(source["url"], quote=True)
                 lines.append(f'                <DT><A HREF="{url}">{title}</A>')
             lines.append("            </DL><p>")
@@ -213,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rendered, encoding="utf-8", newline="\n")
-    print(f"wrote {args.output.relative_to(ROOT)}")
+    print(f"wrote {args.output}")
     return 0
 
 

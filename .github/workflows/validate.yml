@@ -14,5 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - run: python -B scripts/build_public_bookmarks.py --check
+      - run: python -B scripts/build_projection_report.py --check
+      - run: python -B scripts/test_projection.py
       - run: python -B scripts/verify.py
       - run: python -B scripts/simulate_user_flow.py

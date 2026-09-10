@@ -27,12 +27,19 @@ artifact.
 
 Run these commands only when the public catalogue changes:
 
+Edit `data/public-sources.json` and its `counts.public_sources` when adding or
+removing entries. Keep canonical titles clean and set `market_scope` for
+regional variants; browser exports automatically label same-named variants.
+
 ```bash
 python -B scripts/build_public_bookmarks.py
 python -B scripts/build_projection_report.py
+python -B scripts/test_projection.py
 python -B scripts/verify.py
 python -B scripts/simulate_user_flow.py
 ```
+
+CI uses `--check` on both generators, so stale exports or reports fail validation.
 
 ## Privacy and contributions
 

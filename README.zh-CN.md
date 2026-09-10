@@ -26,12 +26,18 @@
 
 仅在公开目录变化时运行：
 
+编辑 `data/public-sources.json`，增删条目时同步更新其中的 `counts.public_sources`。
+规范标题保持简洁，区域版本写入 `market_scope`；导出时自动为同名区域版本添加显示标签。
+
 ```bash
 python -B scripts/build_public_bookmarks.py
 python -B scripts/build_projection_report.py
+python -B scripts/test_projection.py
 python -B scripts/verify.py
 python -B scripts/simulate_user_flow.py
 ```
+
+CI 对两个生成器使用 `--check`，导出或报告过期时会报错。
 
 ## 隐私与贡献
 

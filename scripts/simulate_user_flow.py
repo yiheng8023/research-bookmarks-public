@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -44,6 +45,10 @@ def main() -> None:
     sources = build_public_bookmarks.load_json(ROOT / "data" / "public-sources.json")["sources"]
     if len(parser.links) != len(sources):
         fail(f"HTML link count {len(parser.links)} does not match source count {len(sources)}")
+    if Counter(parser.links) != Counter(source["url"] for source in sources):
+        fail("exported URLs do not match catalogue records")
+    for url in parser.links:
+        build_public_bookmarks.validate_url(url, https_only=True)
     if len(parser.links) < 100:
         fail("public projection is too thin to be useful")
     if parser.folders < 10:
@@ -64,4 +69,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

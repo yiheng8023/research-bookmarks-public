@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 from html.parser import HTMLParser
@@ -89,8 +90,17 @@ def build_report() -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Check the report without rewriting it.")
+    args = parser.parse_args()
+    rendered = json.dumps(build_report(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if args.check:
+        if not REPORT_PATH.is_file() or REPORT_PATH.read_text(encoding="utf-8") != rendered:
+            raise SystemExit("projection report is not up to date")
+        print("projection report is up to date")
+        return
     REPORT_PATH.write_text(
-        json.dumps(build_report(), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        rendered,
         encoding="utf-8",
         newline="\n",
     )
