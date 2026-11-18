@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -14,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TAXONOMY = ROOT / "data" / "taxonomy.json"
 DEFAULT_SOURCES = ROOT / "data" / "public-sources.json"
 DEFAULT_OUTPUT = ROOT / "exports" / "research-engineering-bookmarks-public.html"
+DEFAULT_ENGLISH_LABELS = ROOT / "data" / "labels.en.json"
+EXPORTS = {"zh-CN": DEFAULT_OUTPUT, "en": DEFAULT_OUTPUT.with_name("research-engineering-bookmarks-public-en.html")}
+HAN_TEXT = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]")
 
 FORBIDDEN_PATTERNS = [
     "baidu",
@@ -47,15 +51,15 @@ LOCAL_URL_PREFIXES = (
     "https://192.168.",
 )
 
-ALLOWED_SOURCE_TYPES = {
-    "official_product_site",
-    "official_documentation",
-    "canonical_repository",
-    "primary_institutional_source",
-    "standards_body",
-    "public_knowledge_resource",
-    "community_reference",
-    "secondary_reference",
+ADMISSION_BY_SOURCE_TYPE = {
+    "official_product_site": "official_source",
+    "official_documentation": "official_source",
+    "canonical_repository": "canonical_project",
+    "primary_institutional_source": "public_institution",
+    "standards_body": "public_institution",
+    "public_knowledge_resource": "reviewed_public_reference",
+    "community_reference": "reviewed_public_reference",
+    "secondary_reference": "reviewed_public_reference",
 }
 OFFICIAL_SOURCE_TYPES = {
     "official_product_site",
@@ -113,8 +117,10 @@ def validate_source(source: dict, categories: dict[str, dict]) -> None:
         raise ValueError(f"canonical_host does not match URL: {source['id']}")
     if source["public_safe"] is not True:
         raise ValueError(f"source must be public_safe=true: {source['id']}")
-    if source["source_type"] not in ALLOWED_SOURCE_TYPES:
+    if source["source_type"] not in ADMISSION_BY_SOURCE_TYPE:
         raise ValueError(f"unsupported source_type for {source['id']}: {source['source_type']}")
+    if source["admission_basis"] != ADMISSION_BY_SOURCE_TYPE[source["source_type"]]:
+        raise ValueError(f"admission basis conflicts with source type: {source['id']}")
     expected_official = source["source_type"] in OFFICIAL_SOURCE_TYPES
     if source["official_or_canonical"] is not expected_official:
         raise ValueError(f"official_or_canonical conflicts with source_type: {source['id']}")
@@ -129,8 +135,11 @@ def validate_source(source: dict, categories: dict[str, dict]) -> None:
         raise ValueError(f"verified ownership lacks legal entity: {source['id']}")
     if source["url_health"].get("status") not in ALLOWED_HEALTH_STATUS:
         raise ValueError(f"invalid url health status: {source['id']}")
-    if not isinstance(source["evidence_links"], list):
-        raise ValueError(f"evidence_links must be a list: {source['id']}")
+    evidence_links = source["evidence_links"]
+    if not isinstance(evidence_links, list) or not evidence_links:
+        raise ValueError(f"public admission requires an evidence link: {source['id']}")
+    for evidence_url in evidence_links:
+        validate_url(evidence_url, https_only=True)
     blob = " ".join(str(source.get(key, "")) for key in ("id", "title", "url", "source_type")).lower()
     for pattern in FORBIDDEN_PATTERNS:
         if pattern.lower() in blob:
@@ -159,45 +168,76 @@ def validate_sources(data: dict, taxonomy: dict) -> list[dict]:
     return sources
 
 
-def render_bookmarks(taxonomy: dict, sources: list[dict]) -> str:
+def english_label(value: str | None, context: str) -> str:
+    if not isinstance(value, str) or not value.strip() or HAN_TEXT.search(value):
+        raise ValueError(f"English label required for {context}")
+    return value
+
+
+def render_bookmarks(
+    taxonomy: dict, sources: list[dict], *, language: str = "zh-CN", english_labels: dict | None = None,
+) -> str:
     categories = taxonomy_map(taxonomy)
+    use_english = language == "en"
+    labels = (english_labels if english_labels is not None else load_json(DEFAULT_ENGLISH_LABELS)) if use_english else {}
+    titles = {
+        source["id"]: english_label(labels["titles"].get(source["id"], source["title"]), source["id"])
+        if use_english else source["title"]
+        for source in sources
+    }
+    subdomains = {source["subdomain"] for source in sources}
+    folder_labels = {
+        name: english_label(labels["subdomains"].get(name), f"folder {name!r}") if use_english else name
+        for name in subdomains
+    }
     scopes_by_title: dict[str, set[str]] = defaultdict(set)
     for source in sources:
-        scopes_by_title[source["title"]].add(source["market_scope"])
-    region_labels = {"mainland_china": "国内版", "international": "国际版", "global": "全球"}
+        scopes_by_title[titles[source["id"]]].add(source["market_scope"])
+    if use_english:
+        region_labels = {"mainland_china": " (Mainland China)", "international": " (International)", "global": " (Global)"}
+    else:
+        region_labels = {"mainland_china": "（国内版）", "international": "（国际版）", "global": "（全球）"}
     by_category: dict[str, list[dict]] = defaultdict(list)
     for source in sources:
         by_category[source["category"]].append(source)
 
+    root_title = "Research and Engineering Public Sources"
+    if use_english:
+        root_title += " (English)"
     lines = [
         "<!DOCTYPE NETSCAPE-Bookmark-file-1>",
         "<!-- Public-safe generated bookmark projection. Edit data/public-sources.json, then run scripts/build_public_bookmarks.py. -->",
         '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
-        "<TITLE>Research and Engineering Public Sources</TITLE>",
-        "<H1>Research and Engineering Public Sources</H1>",
+        f"<TITLE>{root_title}</TITLE>",
+        f"<H1>{root_title}</H1>",
         "<DL><p>",
-        "    <DT><H3>Research and Engineering Public Sources</H3>",
+        f"    <DT><H3>{root_title}</H3>",
         "    <DL><p>",
     ]
 
     ordered = sorted(categories.values(), key=lambda item: (item.get("order", 999), item["id"]))
     for category in ordered:
-        bucket = sorted(by_category.get(category["id"], []), key=lambda item: (item["source_type"], item["title"], item["url"]))
+        bucket = sorted(by_category.get(category["id"], []), key=lambda item: (item["source_type"], titles[item["id"]], item["url"]))
         if not bucket:
             continue
-        label = category.get("zh_label") or category.get("label") or category["id"]
+        if use_english:
+            label = english_label(category.get("label"), category["id"])
+        else:
+            label = category.get("zh_label") or category.get("label") or category["id"]
         lines.append(f"        <DT><H3>{html.escape(label)}</H3>")
         lines.append("        <DL><p>")
         by_type: dict[str, list[dict]] = defaultdict(list)
         for source in bucket:
             by_type[source["subdomain"]].append(source)
-        for source_type in sorted(by_type):
-            lines.append(f"            <DT><H3>{html.escape(source_type)}</H3>")
+        for subdomain in sorted(by_type, key=folder_labels.__getitem__):
+            lines.append(f"            <DT><H3>{html.escape(folder_labels[subdomain])}</H3>")
             lines.append("            <DL><p>")
-            for source in by_type[source_type]:
-                label = source["title"]
+            for source in by_type[subdomain]:
+                label = titles[source["id"]]
                 if len(scopes_by_title[label]) > 1:
-                    label += "（" + region_labels.get(source["market_scope"], source["market_scope"]) + "）"
+                    scope = source["market_scope"]
+                    separator = f" ({scope})" if use_english else f"（{scope}）"
+                    label += region_labels.get(scope, separator)
                 title = html.escape(label)
                 url = html.escape(source["url"], quote=True)
                 lines.append(f'                <DT><A HREF="{url}">{title}</A>')
@@ -207,33 +247,39 @@ def render_bookmarks(taxonomy: dict, sources: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build(taxonomy_path: Path = DEFAULT_TAXONOMY, sources_path: Path = DEFAULT_SOURCES) -> str:
+def build(
+    taxonomy_path: Path = DEFAULT_TAXONOMY, sources_path: Path = DEFAULT_SOURCES, *, language: str = "zh-CN",
+) -> str:
     taxonomy = load_json(taxonomy_path)
     sources_data = load_json(sources_path)
     sources = validate_sources(sources_data, taxonomy)
-    return render_bookmarks(taxonomy, sources)
+    return render_bookmarks(taxonomy, sources, language=language)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--taxonomy", type=Path, default=DEFAULT_TAXONOMY)
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--check", action="store_true", help="Fail if the generated HTML is not up to date.")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--language", choices=EXPORTS, help="Generate or check only the selected edition.")
+    parser.add_argument("--check", action="store_true", help="Fail if the selected HTML export is not up to date.")
     args = parser.parse_args(argv)
 
-    rendered = build(args.taxonomy, args.sources)
-    if args.check:
-        existing = args.output.read_text(encoding="utf-8") if args.output.exists() else None
-        if existing != rendered:
-            print(f"bookmark export is not up to date: {args.output}", file=sys.stderr)
-            return 1
-        print("public bookmark export is up to date")
-        return 0
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(rendered, encoding="utf-8", newline="\n")
-    print(f"wrote {args.output}")
+    selected = (args.language,) if args.language else (("zh-CN",) if args.output else tuple(EXPORTS))
+    artifacts = {
+        args.output or EXPORTS[language]: build(args.taxonomy, args.sources, language=language)
+        for language in selected
+    }
+    for output, rendered in artifacts.items():
+        if args.check:
+            existing = output.read_text(encoding="utf-8") if output.is_file() else None
+            if existing != rendered:
+                print(f"bookmark export is not up to date: {output}", file=sys.stderr)
+                return 1
+            print(f"public bookmark export is up to date: {output.name}")
+        else:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(rendered, encoding="utf-8", newline="\n")
     return 0
 
 

@@ -11,8 +11,19 @@ def main() -> None:
     taxonomy = builder.load_json(builder.DEFAULT_TAXONOMY)
     sources = builder.validate_sources(data, taxonomy)
     rendered = builder.render_bookmarks(taxonomy, sources)
+    english = builder.render_bookmarks(taxonomy, sources, language="en")
     for product in ["WorkBuddy", "Qoder", "TRAE"]:
         assert product + "（国内版）" in rendered and product + "（国际版）" in rendered
+        assert product + " (Mainland China)" in english and product + " (International)" in english
+    assert "<H3>Coding agents</H3>" in english and ">Tencent Hunyuan</A>" in english
+    labels = builder.load_json(builder.DEFAULT_ENGLISH_LABELS)
+    del labels["subdomains"]["编程智能体"]
+    try:
+        builder.render_bookmarks(taxonomy, sources, language="en", english_labels=labels)
+    except ValueError as exc:
+        assert "English label required" in str(exc)
+    else:
+        raise AssertionError("English export accepted a missing folder translation")
     assert all("（国内版）" not in source["title"] for source in sources), "regional labels belong to the browser display"
     base = next(source for source in sources if source["url"] == "https://www.workbuddy.cn/")
     categories = builder.taxonomy_map(taxonomy)
@@ -25,6 +36,17 @@ def main() -> None:
         else:
             raise AssertionError("private or credential URL was admitted")
     builder.validate_url("https://localhost.example.org/", https_only=True)
+    for candidate, expected_error in [
+        (dict(base, admission_basis="pending"), "admission basis"),
+        (dict(base, admission_basis="reviewed_public_reference"), "admission basis"),
+        (dict(base, evidence_links=[]), "requires an evidence link"),
+    ]:
+        try:
+            builder.validate_source(candidate, categories)
+        except ValueError as exc:
+            assert expected_error in str(exc)
+        else:
+            raise AssertionError("unreviewed source was admitted")
     wrong_count = dict(data, counts=dict(data["counts"], public_sources=len(sources) + 1))
     try:
         builder.validate_sources(wrong_count, taxonomy)

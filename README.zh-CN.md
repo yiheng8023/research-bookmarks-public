@@ -4,6 +4,8 @@
 
 公开安全书签目录与可导入浏览器的 HTML 产物。
 
+**选择书签版本** · [简体中文 HTML](exports/research-engineering-bookmarks-public.html) · [English HTML](exports/research-engineering-bookmarks-public-en.html)
+
 ## 职责
 
 本仓库独立维护结构化公开来源、公开 taxonomy、确定性浏览器导出器、聚合报告和
@@ -11,7 +13,7 @@
 
 ## 当前快照
 
-- 335 条公开安全链接、98 个书签目录。
+- 两个版本都包含相同的 335 条公开链接、98 个书签目录。
 - 基线命名、分类、归属和冗余审计见
   [目录审计](docs/catalog-audit-2026-07-17.md)。
 
@@ -19,13 +21,15 @@
 
 - `data/public-sources.json`：持续维护的公开目录。
 - `data/taxonomy.json`：公开 taxonomy。
-- `exports/research-engineering-bookmarks-public.html`：可导入浏览器的产物。
+- `data/labels.en.json`：英文目录名和需要本地化的书签标题。
+- `exports/`：可导入浏览器的简体中文和英文文件。
 - `data/projection-report.json`：生成的计数与边界检查。
 
 ## 导入浏览器
 
-下载[公仓书签 HTML](exports/research-engineering-bookmarks-public.html)，然后在浏览器
-书签管理器中导入。Edge 可在「导入浏览器数据」中选择「收藏夹或书签 HTML 文件」。
+在 GitHub 文件页面点 **Download raw file** 保存 `.html` 文件，任选一版在浏览器书签管理器中导入。
+[导入指南](exports/README.md#简体中文)列出 Chrome、Edge、Firefox 和 macOS Safari 的入口。
+如果浏览器没有批量导入功能，也可打开 HTML，逐个访问并收藏所需站点。
 
 ## 低频更新
 
@@ -33,6 +37,7 @@
 
 编辑 `data/public-sources.json`，增删条目时同步更新其中的 `counts.public_sources`。
 规范标题保持简洁，区域版本写入 `market_scope`；导出时自动为同名区域版本添加显示标签。
+新增目录或中文标题时，在 `data/labels.en.json` 补齐英文名称。两个版本由同一份目录生成。
 
 ```bash
 python -B scripts/build_public_bookmarks.py
@@ -45,6 +50,14 @@ python -B scripts/simulate_user_flow.py
 CI 对两个生成器使用 `--check`，导出或报告过期时会报错。
 
 ## 隐私与贡献
+
+优先收录出版方、产品、官方文档或项目的正式入口。第三方来源应当有可辨认的发布方或
+维护者，并有足够证据支撑其具体用途。收录前核对地址和内容范围，目录只提供指向源站的链接。
+
+确有收录缺口时，用纯文本「待补充」占位。核验通过后，再从同一份目录生成两版书签。
+
+- **待补充** · 中文图数据库厂商资料。复查现有厂商入口在不同客户端的证书兼容性，
+  必要时寻找官方替代地址。
 
 `research-bookmarks` 可以提出经过审查的公开安全候选，但由本仓决定是否收录。禁止
 提交原始私有书签、目录路径、浏览历史、账号或 session 数据、凭据、私有备注和本地

@@ -31,9 +31,8 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def main() -> None:
-    output = ROOT / "exports" / "research-engineering-bookmarks-public.html"
-    generated = build_public_bookmarks.build()
+def verify_export(language: str, output: Path, expected_links: Counter) -> int:
+    generated = build_public_bookmarks.build(language=language)
     if not output.is_file():
         fail("generated bookmark HTML is missing")
     existing = output.read_text(encoding="utf-8")
@@ -42,11 +41,8 @@ def main() -> None:
 
     parser = BookmarkHTMLParser()
     parser.feed(existing)
-    sources = build_public_bookmarks.load_json(ROOT / "data" / "public-sources.json")["sources"]
-    if len(parser.links) != len(sources):
-        fail(f"HTML link count {len(parser.links)} does not match source count {len(sources)}")
-    if Counter(parser.links) != Counter(source["url"] for source in sources):
-        fail("exported URLs do not match catalogue records")
+    if Counter(parser.links) != expected_links:
+        fail(f"{language} exported URLs do not match catalogue records")
     for url in parser.links:
         build_public_bookmarks.validate_url(url, https_only=True)
     if len(parser.links) < 100:
@@ -64,7 +60,19 @@ def main() -> None:
     if re.search(r"(?i)(password|secret|token|api[_-]?key|sessionid|cookie)\s*[:=]", existing):
         fail("credential-looking text leaked into exported bookmarks")
 
-    print(f"USER FLOW OK: {len(parser.links)} public-safe links across {parser.folders} bookmark folders")
+    print(f"USER FLOW OK ({language}): {len(parser.links)} public-safe links across {parser.folders} bookmark folders")
+    return parser.folders
+
+
+def main() -> None:
+    sources = build_public_bookmarks.load_json(build_public_bookmarks.DEFAULT_SOURCES)["sources"]
+    expected_links = Counter(source["url"] for source in sources)
+    folder_counts = {
+        verify_export(language, output, expected_links)
+        for language, output in build_public_bookmarks.EXPORTS.items()
+    }
+    if len(folder_counts) != 1:
+        fail("public bookmark editions have different folder counts")
 
 
 if __name__ == "__main__":

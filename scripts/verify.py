@@ -19,17 +19,22 @@ REQUIRED_FILES = [
     ".github/FUNDING.yml",
     ".github/workflows/validate.yml",
     "data/taxonomy.json",
+    "data/labels.en.json",
     "data/public-sources.json",
     "data/projection-report.json",
     "docs/catalog-audit-2026-07-17.md",
     "exports/README.md",
     "exports/research-engineering-bookmarks-public.html",
+    "exports/research-engineering-bookmarks-public-en.html",
     "scripts/build_public_bookmarks.py",
     "scripts/build_projection_report.py",
     "scripts/simulate_user_flow.py",
 ]
 
-ALLOWED_HTML_EXPORTS = {"exports/research-engineering-bookmarks-public.html"}
+ALLOWED_HTML_EXPORTS = {
+    "exports/research-engineering-bookmarks-public.html",
+    "exports/research-engineering-bookmarks-public-en.html",
+}
 FORBIDDEN_SUFFIXES = {".htm", ".jsonl", ".sqlite", ".db"}
 FORBIDDEN_PATTERNS = [
     "baidu",
@@ -157,23 +162,21 @@ def load_builder():
 
 def verify_generated_bookmarks() -> None:
     builder = load_builder()
-    rendered = builder.build()
-    output = (ROOT / "exports" / "research-engineering-bookmarks-public.html").read_text(encoding="utf-8")
-    if rendered != output:
-        fail("public bookmark HTML is not up to date; run scripts/build_public_bookmarks.py")
-    lowered = output.lower()
-    for pattern in FORBIDDEN_PATTERNS:
-        if pattern.lower() in lowered:
-            fail(f"forbidden pattern leaked into public HTML: {pattern}")
-    for prefix in LOCAL_URL_PREFIXES:
-        if prefix in lowered:
-            fail(f"local/private URL leaked into public HTML: {prefix}")
-    link_count = output.count("<DT><A ")
     source_count = len(load_json("data/public-sources.json")["sources"])
-    if link_count != source_count:
-        fail(f"HTML link count {link_count} does not match source count {source_count}")
-    if link_count < 100:
-        fail("public bookmark HTML is too thin to be useful")
+    for language, path in builder.EXPORTS.items():
+        output = path.read_text(encoding="utf-8")
+        if builder.build(language=language) != output:
+            fail(f"{language} bookmark HTML is not up to date; run scripts/build_public_bookmarks.py")
+        lowered = output.lower()
+        for pattern in FORBIDDEN_PATTERNS:
+            if pattern.lower() in lowered:
+                fail(f"forbidden pattern leaked into {language} public HTML: {pattern}")
+        for prefix in LOCAL_URL_PREFIXES:
+            if prefix in lowered:
+                fail(f"local/private URL leaked into {language} public HTML: {prefix}")
+        link_count = output.count("<DT><A ")
+        if link_count != source_count:
+            fail(f"{language} HTML link count {link_count} does not match source count {source_count}")
 
 
 def verify_language_links() -> None:
