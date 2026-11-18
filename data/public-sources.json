@@ -29,7 +29,7 @@
       "previous_urls": [],
       "canonical_host": "hunyuan.tencent.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "中国模型与平台（国内入口）",
+      "subdomain": "模型与开发平台",
       "entry_role": "developer_platform",
       "market_scope": "mainland_china",
       "ownership": {
@@ -64,7 +64,7 @@
       "previous_urls": [],
       "canonical_host": "platform.kimi.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "中国模型与平台（国际入口）",
+      "subdomain": "模型平台与 API",
       "entry_role": "developer_platform",
       "market_scope": "international",
       "ownership": {
@@ -99,7 +99,7 @@
       "previous_urls": [],
       "canonical_host": "github.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "中国模型与平台（国际入口）",
+      "subdomain": "开放模型与代码仓库",
       "entry_role": "code_repository_or_organization",
       "market_scope": "international",
       "ownership": {
@@ -134,8 +134,8 @@
       "previous_urls": [],
       "canonical_host": "huggingface.co",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "中国模型与平台（国际入口）",
-      "entry_role": "developer_platform",
+      "subdomain": "开放模型与代码仓库",
+      "entry_role": "model_publisher_profile",
       "market_scope": "international",
       "ownership": {
         "operator": null,
@@ -169,7 +169,7 @@
       "previous_urls": [],
       "canonical_host": "github.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "中国模型与平台（国际入口）",
+      "subdomain": "开放模型与代码仓库",
       "entry_role": "code_repository_or_organization",
       "market_scope": "international",
       "ownership": {
@@ -204,8 +204,8 @@
       "previous_urls": [],
       "canonical_host": "huggingface.co",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
-      "entry_role": "website",
+      "subdomain": "模型中心与开放生态",
+      "entry_role": "model_hub",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -239,7 +239,7 @@
       "previous_urls": [],
       "canonical_host": "lmstudio.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
+      "subdomain": "本地推理与模型运行",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -274,8 +274,8 @@
       "previous_urls": [],
       "canonical_host": "www.llama.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
-      "entry_role": "website",
+      "subdomain": "开放模型与代码仓库",
+      "entry_role": "model_family_homepage",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -309,7 +309,7 @@
       "previous_urls": [],
       "canonical_host": "ollama.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
+      "subdomain": "本地推理与模型运行",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -344,7 +344,7 @@
       "previous_urls": [],
       "canonical_host": "github.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
+      "subdomain": "本地推理与模型运行",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -379,7 +379,7 @@
       "previous_urls": [],
       "canonical_host": "docs.vllm.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "开源模型与本地运行",
+      "subdomain": "本地推理与模型运行",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -414,8 +414,8 @@
       "previous_urls": [],
       "canonical_host": "chatgpt.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "智能体与编程代理",
-      "entry_role": "website",
+      "subdomain": "编程智能体",
+      "entry_role": "coding_agent",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -424,10 +424,10 @@
         "evidence_links": []
       },
       "review_status": "legacy_public_review_ownership_pending",
-      "source_type": "public_knowledge_resource",
-      "admission_basis": "reviewed_public_reference",
+      "source_type": "official_product_site",
+      "admission_basis": "official_source",
       "public_safe": true,
-      "official_or_canonical": false,
+      "official_or_canonical": true,
       "evidence_links": [
         "https://chatgpt.com/codex"
       ],
@@ -449,8 +449,8 @@
       "previous_urls": [],
       "canonical_host": "github.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "智能体与编程代理",
-      "entry_role": "code_repository_or_organization",
+      "subdomain": "编程智能体",
+      "entry_role": "coding_agent",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -459,8 +459,8 @@
         "evidence_links": []
       },
       "review_status": "legacy_public_review_ownership_pending",
-      "source_type": "canonical_repository",
-      "admission_basis": "canonical_project",
+      "source_type": "official_product_site",
+      "admission_basis": "official_source",
       "public_safe": true,
       "official_or_canonical": true,
       "evidence_links": [
@@ -543,12 +543,12 @@
       "evidence_links": [
         "https://www.qianwen.com/"
       ],
-      "last_checked_at": "2026-07-17T06:27:40.5536853Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:27:40.5536853Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -636,8 +636,8 @@
       "previous_urls": [],
       "canonical_host": "chatgpt.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -671,8 +671,8 @@
       "previous_urls": [],
       "canonical_host": "claude.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -706,8 +706,8 @@
       "previous_urls": [],
       "canonical_host": "chat.deepseek.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -741,8 +741,8 @@
       "previous_urls": [],
       "canonical_host": "gemini.google.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -776,8 +776,8 @@
       "previous_urls": [],
       "canonical_host": "grok.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -811,8 +811,8 @@
       "previous_urls": [],
       "canonical_host": "chat.qwen.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -846,8 +846,8 @@
       "previous_urls": [],
       "canonical_host": "yuanbao.tencent.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -881,8 +881,8 @@
       "previous_urls": [],
       "canonical_host": "www.doubao.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型入口",
-      "entry_role": "website",
+      "subdomain": "模型与对话入口",
+      "entry_role": "consumer_ai",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -916,7 +916,7 @@
       "previous_urls": [],
       "canonical_host": "console.anthropic.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型平台与API",
+      "subdomain": "模型平台与 API",
       "entry_role": "developer_platform",
       "market_scope": "global",
       "ownership": {
@@ -951,7 +951,7 @@
       "previous_urls": [],
       "canonical_host": "aistudio.google.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型平台与API",
+      "subdomain": "模型平台与 API",
       "entry_role": "developer_platform",
       "market_scope": "global",
       "ownership": {
@@ -986,7 +986,7 @@
       "previous_urls": [],
       "canonical_host": "platform.openai.com",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型平台与API",
+      "subdomain": "模型平台与 API",
       "entry_role": "developer_platform",
       "market_scope": "global",
       "ownership": {
@@ -1021,7 +1021,7 @@
       "previous_urls": [],
       "canonical_host": "openrouter.ai",
       "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "模型平台与API",
+      "subdomain": "模型平台与 API",
       "entry_role": "developer_platform",
       "market_scope": "global",
       "ownership": {
@@ -1114,12 +1114,12 @@
       "evidence_links": [
         "https://claude.com/product/claude-code"
       ],
-      "last_checked_at": "2026-07-17T06:27:37.0945757Z",
+      "last_checked_at": "2026-11-18T16:59:07Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 500,
-        "checked_at": "2026-07-17T06:27:37.0945757Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:07Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1151,12 +1151,12 @@
       "evidence_links": [
         "https://cursor.com/"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:07Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:07Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1188,12 +1188,12 @@
       "evidence_links": [
         "https://opencode.ai/"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:06Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:06Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1225,12 +1225,12 @@
       "evidence_links": [
         "https://qoder.com.cn/"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1263,12 +1263,12 @@
         "https://qoder.com/",
         "https://qoder.com/en/privacy-policy"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:06Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:06Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1300,12 +1300,12 @@
       "evidence_links": [
         "https://www.trae.ai/"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:06Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:06Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1338,12 +1338,12 @@
         "https://www.trae.cn/",
         "https://www.trae.cn/privacy-policy"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1377,12 +1377,12 @@
       "evidence_links": [
         "https://arena.ai/"
       ],
-      "last_checked_at": "2026-07-17T06:27:38.2311200Z",
+      "last_checked_at": "2026-11-18T16:59:07Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 500,
-        "checked_at": "2026-07-17T06:27:38.2311200Z",
-        "method": "unauthenticated_head",
+        "status": "automation_limited",
+        "http_status": 403,
+        "checked_at": "2026-11-18T16:59:07Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1493,36 +1493,40 @@
     },
     {
       "id": "paperswithcode-com-papers-with-code",
-      "title": "Papers With Code",
-      "product": "Papers With Code",
-      "url": "https://paperswithcode.com/",
-      "canonical_url": "https://paperswithcode.com/",
-      "previous_urls": [],
-      "canonical_host": "paperswithcode.com",
-      "category": "01_artificial_intelligence_computational_intelligence",
-      "subdomain": "评测、基准与趋势",
-      "entry_role": "website",
-      "market_scope": "global",
-      "ownership": {
-        "operator": null,
-        "legal_entity": null,
-        "status": "needs_review",
-        "evidence_links": []
-      },
-      "review_status": "legacy_public_review_ownership_pending",
-      "source_type": "public_knowledge_resource",
-      "admission_basis": "reviewed_public_reference",
-      "public_safe": true,
-      "official_or_canonical": false,
-      "evidence_links": [
+      "title": "Hugging Face Trending Papers",
+      "product": "Hugging Face Papers",
+      "url": "https://huggingface.co/papers/trending",
+      "canonical_url": "https://huggingface.co/papers/trending",
+      "previous_urls": [
         "https://paperswithcode.com/"
       ],
-      "last_checked_at": "2026-07-17T06:27:38.8451692Z",
+      "canonical_host": "huggingface.co",
+      "category": "01_artificial_intelligence_computational_intelligence",
+      "subdomain": "人工智能论文与研究发现",
+      "entry_role": "research_index",
+      "market_scope": "global",
+      "ownership": {
+        "operator": "Hugging Face",
+        "legal_entity": null,
+        "status": "brand_verified",
+        "evidence_links": [
+          "https://huggingface.co/papers/trending"
+        ]
+      },
+      "review_status": "evidence_reviewed_2026_11_19",
+      "source_type": "official_product_site",
+      "admission_basis": "official_source",
+      "public_safe": true,
+      "official_or_canonical": true,
+      "evidence_links": [
+        "https://huggingface.co/papers/trending"
+      ],
+      "last_checked_at": "2026-11-18T17:03:40Z",
       "url_health": {
         "status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-07-17T06:27:38.8451692Z",
-        "method": "unauthenticated_head",
+        "checked_at": "2026-11-18T17:03:40Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1663,12 +1667,12 @@
         "https://www.workbuddy.cn/",
         "https://www.tencent.com/zh-cn/articles/2202350.html"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -1701,12 +1705,12 @@
         "https://www.workbuddy.ai/",
         "https://www.workbuddy.ai/document/privacy-policy"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:07Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:07Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -2738,8 +2742,8 @@
       "previous_urls": [],
       "canonical_host": "hub.docker.com",
       "category": "02_computer_science_software_engineering_information_systems",
-      "subdomain": "语言、包管理与依赖源",
-      "entry_role": "website",
+      "subdomain": "构建、发布与部署",
+      "entry_role": "container_registry",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -2930,12 +2934,12 @@
       "evidence_links": [
         "https://crates.io/"
       ],
-      "last_checked_at": "2026-07-17T06:27:39.3979229Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 404,
-        "checked_at": "2026-07-17T06:27:39.3979229Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -3018,8 +3022,8 @@
       "previous_urls": [],
       "canonical_host": "db-engines.com",
       "category": "03_data_graph_models_knowledge_organization",
-      "subdomain": "图数据库与多模型数据库",
-      "entry_role": "website",
+      "subdomain": "数据库选型与比较",
+      "entry_role": "database_ranking",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -3140,12 +3144,12 @@
       "evidence_links": [
         "https://we-yun.com/index.html"
       ],
-      "last_checked_at": "2026-07-17T06:27:52.7793510Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
         "status": "needs_follow_up",
         "http_status": null,
-        "checked_at": "2026-07-17T06:27:52.7793510Z",
-        "method": "unauthenticated_head",
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -3280,12 +3284,12 @@
       "evidence_links": [
         "https://www.kaggle.com/datasets"
       ],
-      "last_checked_at": "2026-07-17T06:27:43.0185901Z",
+      "last_checked_at": "2026-11-18T16:59:07Z",
       "url_health": {
         "status": "needs_follow_up",
         "http_status": 404,
-        "checked_at": "2026-07-17T06:27:43.0185901Z",
-        "method": "unauthenticated_head",
+        "checked_at": "2026-11-18T16:59:07Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -3910,12 +3914,12 @@
       "evidence_links": [
         "https://mathworld.wolfram.com/"
       ],
-      "last_checked_at": "2026-07-17T06:27:48.6092547Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:27:48.6092547Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -3980,12 +3984,12 @@
       "evidence_links": [
         "https://www.wolframalpha.com/"
       ],
-      "last_checked_at": "2026-07-17T06:27:45.7680083Z",
+      "last_checked_at": "2026-11-18T16:59:09Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 404,
-        "checked_at": "2026-07-17T06:27:45.7680083Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:09Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -4592,9 +4596,9 @@
       "canonical_url": "https://learn.microsoft.com/",
       "previous_urls": [],
       "canonical_host": "learn.microsoft.com",
-      "category": "05_engineering_technology_hardware_industrial_systems",
-      "subdomain": "操作系统、网络与本地环境",
-      "entry_role": "website",
+      "category": "02_computer_science_software_engineering_information_systems",
+      "subdomain": "官方文档与基础规范",
+      "entry_role": "documentation_and_training",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -5432,9 +5436,9 @@
       "canonical_url": "https://www.nature.com/",
       "previous_urls": [],
       "canonical_host": "www.nature.com",
-      "category": "06_medicine_health_life_sciences",
-      "subdomain": "生命科学与生物数据",
-      "entry_role": "website",
+      "category": "04_mathematics_natural_sciences_foundational_research",
+      "subdomain": "百科、论文与学术检索",
+      "entry_role": "academic_journal",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -5502,9 +5506,9 @@
       "canonical_url": "https://www.science.org/",
       "previous_urls": [],
       "canonical_host": "www.science.org",
-      "category": "06_medicine_health_life_sciences",
-      "subdomain": "生命科学与生物数据",
-      "entry_role": "website",
+      "category": "04_mathematics_natural_sciences_foundational_research",
+      "subdomain": "百科、论文与学术检索",
+      "entry_role": "academic_journal",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -5765,12 +5769,12 @@
       "evidence_links": [
         "https://www.usda.gov/"
       ],
-      "last_checked_at": "2026-07-17T06:27:58.1969711Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:27:58.1969711Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -6902,9 +6906,9 @@
       "canonical_url": "https://www.nngroup.com/",
       "previous_urls": [],
       "canonical_host": "www.nngroup.com",
-      "category": "10_social_sciences_economics_organization_studies",
-      "subdomain": "心理、行为与组织",
-      "entry_role": "website",
+      "category": "11_art_design_architecture_media_culture",
+      "subdomain": "设计、字体与视觉资源",
+      "entry_role": "research_and_training",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -7095,12 +7099,12 @@
       "evidence_links": [
         "https://fred.stlouisfed.org/"
       ],
-      "last_checked_at": "2026-07-17T06:28:00.0966570Z",
+      "last_checked_at": "2026-11-18T16:59:08Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:28:00.0966570Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:08Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -7585,12 +7589,12 @@
       "evidence_links": [
         "https://www.figma.com/"
       ],
-      "last_checked_at": "2026-07-17T06:28:00.0633533Z",
+      "last_checked_at": "2026-11-18T16:59:09Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 400,
-        "checked_at": "2026-07-17T06:28:00.0633533Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:09Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -7883,9 +7887,9 @@
       "previous_urls": [],
       "canonical_host": "basic.smartedu.cn",
       "category": "12_education_language_learning_lifelong_development",
-      "subdomain": "学历进修与中国教育入口",
+      "subdomain": "中国公共教育平台",
       "entry_role": "developer_platform",
-      "market_scope": "global",
+      "market_scope": "mainland_china",
       "ownership": {
         "operator": null,
         "legal_entity": null,
@@ -7913,14 +7917,16 @@
       "id": "smartedu-cn",
       "title": "国家智慧教育公共服务平台",
       "product": "国家智慧教育公共服务平台",
-      "url": "https://smartedu.cn/",
-      "canonical_url": "https://smartedu.cn/",
-      "previous_urls": [],
-      "canonical_host": "smartedu.cn",
+      "url": "https://www.smartedu.cn/",
+      "canonical_url": "https://www.smartedu.cn/",
+      "previous_urls": [
+        "https://smartedu.cn/"
+      ],
+      "canonical_host": "www.smartedu.cn",
       "category": "12_education_language_learning_lifelong_development",
-      "subdomain": "学历进修与中国教育入口",
+      "subdomain": "中国公共教育平台",
       "entry_role": "developer_platform",
-      "market_scope": "global",
+      "market_scope": "mainland_china",
       "ownership": {
         "operator": null,
         "legal_entity": null,
@@ -7935,12 +7941,12 @@
       "evidence_links": [
         "https://smartedu.cn/"
       ],
-      "last_checked_at": "2026-07-17T06:28:02.0668456Z",
+      "last_checked_at": "2026-11-18T17:03:40Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:28:02.0668456Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T17:03:40Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -7953,9 +7959,9 @@
       "previous_urls": [],
       "canonical_host": "vocational.smartedu.cn",
       "category": "12_education_language_learning_lifelong_development",
-      "subdomain": "学历进修与中国教育入口",
+      "subdomain": "中国公共教育平台",
       "entry_role": "developer_platform",
-      "market_scope": "global",
+      "market_scope": "mainland_china",
       "ownership": {
         "operator": null,
         "legal_entity": null,
@@ -7988,9 +7994,9 @@
       "previous_urls": [],
       "canonical_host": "www.chinaooc.com.cn",
       "category": "12_education_language_learning_lifelong_development",
-      "subdomain": "学历进修与中国教育入口",
+      "subdomain": "中国公共教育平台",
       "entry_role": "developer_platform",
-      "market_scope": "global",
+      "market_scope": "mainland_china",
       "ownership": {
         "operator": null,
         "legal_entity": null,
@@ -8355,12 +8361,12 @@
       "evidence_links": [
         "https://www.gsxt.gov.cn/index"
       ],
-      "last_checked_at": "2026-07-17T06:27:53.4605182Z",
+      "last_checked_at": "2026-11-18T16:59:10Z",
       "url_health": {
         "status": "needs_follow_up",
         "http_status": 521,
-        "checked_at": "2026-07-17T06:27:53.4605182Z",
-        "method": "unauthenticated_head",
+        "checked_at": "2026-11-18T16:59:10Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -9230,12 +9236,12 @@
       "evidence_links": [
         "https://azure.microsoft.com/"
       ],
-      "last_checked_at": "2026-07-17T06:28:04.2396486Z",
+      "last_checked_at": "2026-11-18T16:59:16Z",
       "url_health": {
         "status": "needs_follow_up",
-        "http_status": 404,
-        "checked_at": "2026-07-17T06:28:04.2396486Z",
-        "method": "unauthenticated_head",
+        "http_status": null,
+        "checked_at": "2026-11-18T16:59:16Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -9486,8 +9492,8 @@
     },
     {
       "id": "x-ai-spacexai",
-      "title": "SpaceXAI",
-      "product": "SpaceXAI",
+      "title": "SpaceXSI",
+      "product": "SpaceXSI",
       "url": "https://x.ai/",
       "canonical_url": "https://x.ai/",
       "previous_urls": [],
@@ -9497,27 +9503,29 @@
       "entry_role": "company_homepage",
       "market_scope": "global",
       "ownership": {
-        "operator": "SpaceXAI",
-        "legal_entity": null,
-        "status": "brand_verified",
+        "operator": "SpaceXSI",
+        "legal_entity": "SpaceX Super Intelligence LLC",
+        "status": "legal_entity_verified",
         "evidence_links": [
-          "https://x.ai/"
+          "https://x.ai/",
+          "https://x.ai/legal/privacy-policy"
         ]
       },
-      "review_status": "evidence_reviewed_2026_07_17",
+      "review_status": "evidence_reviewed_2026_11_19",
       "source_type": "official_product_site",
       "admission_basis": "official_source",
       "public_safe": true,
       "official_or_canonical": true,
       "evidence_links": [
-        "https://x.ai/"
+        "https://x.ai/",
+        "https://x.ai/legal/privacy-policy"
       ],
-      "last_checked_at": null,
+      "last_checked_at": "2026-11-18T16:59:10Z",
       "url_health": {
-        "status": "not_checked",
-        "http_status": null,
-        "checked_at": null,
-        "method": null,
+        "status": "automation_limited",
+        "http_status": 403,
+        "checked_at": "2026-11-18T16:59:10Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -9623,12 +9631,12 @@
       "evidence_links": [
         "https://www.huaweicloud.com/intl/en-us/"
       ],
-      "last_checked_at": "2026-07-17T06:27:54.6062282Z",
+      "last_checked_at": "2026-11-18T16:59:11Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 567,
-        "checked_at": "2026-07-17T06:27:54.6062282Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:11Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -9697,12 +9705,12 @@
       "evidence_links": [
         "https://www.huaweicloud.com/"
       ],
-      "last_checked_at": "2026-07-17T06:27:55.2877207Z",
+      "last_checked_at": "2026-11-18T16:59:11Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": 567,
-        "checked_at": "2026-07-17T06:27:55.2877207Z",
-        "method": "unauthenticated_head",
+        "status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-11-18T16:59:11Z",
+        "method": "unauthenticated_get",
         "final_url": null
       }
     },
@@ -10246,7 +10254,7 @@
       "previous_urls": [],
       "canonical_host": "www.fifa.com",
       "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "体育、训练与虚拟世界观察",
+      "subdomain": "体育赛事与组织",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -10281,7 +10289,7 @@
       "previous_urls": [],
       "canonical_host": "mmo-population.com",
       "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "体育、训练与虚拟世界观察",
+      "subdomain": "游戏与虚拟世界",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -10316,7 +10324,7 @@
       "previous_urls": [],
       "canonical_host": "www.nba.com",
       "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "体育、训练与虚拟世界观察",
+      "subdomain": "体育赛事与组织",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -10351,7 +10359,7 @@
       "previous_urls": [],
       "canonical_host": "olympics.com",
       "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "体育、训练与虚拟世界观察",
+      "subdomain": "体育赛事与组织",
       "entry_role": "website",
       "market_scope": "global",
       "ownership": {
@@ -10368,13 +10376,13 @@
       "evidence_links": [
         "https://olympics.com/"
       ],
-      "last_checked_at": "2026-07-17T06:28:05.9889693Z",
+      "last_checked_at": "2026-11-18T16:59:11Z",
       "url_health": {
-        "status": "needs_follow_up",
-        "http_status": null,
-        "checked_at": "2026-07-17T06:28:05.9889693Z",
-        "method": "unauthenticated_head",
-        "final_url": null
+        "status": "automation_limited",
+        "http_status": 403,
+        "checked_at": "2026-11-18T16:59:11Z",
+        "method": "unauthenticated_get",
+        "final_url": "https://www.olympics.com/"
       }
     },
     {
@@ -10666,8 +10674,8 @@
       "previous_urls": [],
       "canonical_host": "obsproject.com",
       "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "实用工具",
-      "entry_role": "website",
+      "subdomain": "音视频制作工具",
+      "entry_role": "desktop_tool",
       "market_scope": "global",
       "ownership": {
         "operator": null,
@@ -10735,9 +10743,9 @@
       "canonical_url": "https://sandboxie-plus.com/",
       "previous_urls": [],
       "canonical_host": "sandboxie-plus.com",
-      "category": "16_media_sports_entertainment_life_resources",
-      "subdomain": "实用工具",
-      "entry_role": "website",
+      "category": "05_engineering_technology_hardware_industrial_systems",
+      "subdomain": "操作系统、网络与本地环境",
+      "entry_role": "desktop_tool",
       "market_scope": "global",
       "ownership": {
         "operator": null,

@@ -11,8 +11,8 @@
 
 ## 当前快照
 
-- 335 条公开安全链接、97 个书签目录。
-- 最近一次命名、分类、归属和冗余审计见
+- 335 条公开安全链接、98 个书签目录。
+- 基线命名、分类、归属和冗余审计见
   [目录审计](docs/catalog-audit-2026-07-17.md)。
 
 ## 核心文件
@@ -21,6 +21,11 @@
 - `data/taxonomy.json`：公开 taxonomy。
 - `exports/research-engineering-bookmarks-public.html`：可导入浏览器的产物。
 - `data/projection-report.json`：生成的计数与边界检查。
+
+## 导入浏览器
+
+下载[公仓书签 HTML](exports/research-engineering-bookmarks-public.html)，然后在浏览器
+书签管理器中导入。Edge 可在「导入浏览器数据」中选择「收藏夹或书签 HTML 文件」。
 
 ## 低频更新
 

@@ -12,8 +12,8 @@ artifact.
 
 ## Current snapshot
 
-- 335 public-safe links across 97 bookmark folders.
-- The latest naming, classification, ownership, and redundancy review is in
+- 335 public-safe links across 98 bookmark folders.
+- The baseline naming, classification, ownership, and redundancy review is in
   [the catalogue audit](docs/catalog-audit-2026-07-17.md).
 
 ## Core files
@@ -22,6 +22,12 @@ artifact.
 - `data/taxonomy.json`: public taxonomy.
 - `exports/research-engineering-bookmarks-public.html`: browser-importable export.
 - `data/projection-report.json`: generated counts and boundary checks.
+
+## Import into a browser
+
+Download [the public bookmark HTML](exports/research-engineering-bookmarks-public.html)
+and select it in your browser's bookmark manager. In Edge, choose **Favorites
+or bookmarks HTML file** under **Import browser data**.
 
 ## Occasional update
 
