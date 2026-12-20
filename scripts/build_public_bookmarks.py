@@ -138,8 +138,15 @@ def validate_source(source: dict, categories: dict[str, dict]) -> None:
     evidence_links = source["evidence_links"]
     if not isinstance(evidence_links, list) or not evidence_links:
         raise ValueError(f"public admission requires an evidence link: {source['id']}")
-    for evidence_url in evidence_links:
-        validate_url(evidence_url, https_only=True)
+    # Supporting links are published in the JSON even when omitted from the HTML.
+    for links in (evidence_links, ownership.get("evidence_links", []), source.get("previous_urls", [])):
+        if not isinstance(links, list) or not all(isinstance(url, str) for url in links):
+            raise ValueError(f"invalid supporting URL list: {source['id']}")
+        for url in links:
+            validate_url(url, https_only=True)
+    final_url = source["url_health"].get("final_url")
+    if final_url is not None:
+        validate_url(final_url, https_only=True)
     blob = " ".join(str(source.get(key, "")) for key in ("id", "title", "url", "source_type")).lower()
     for pattern in FORBIDDEN_PATTERNS:
         if pattern.lower() in blob:
@@ -211,26 +218,27 @@ def render_bookmarks(
         f"<TITLE>{root_title}</TITLE>",
         f"<H1>{root_title}</H1>",
         "<DL><p>",
-        f"    <DT><H3>{root_title}</H3>",
+        f'    <DT><H3 PERSONAL_TOOLBAR_FOLDER="true">{root_title}</H3>',
         "    <DL><p>",
     ]
 
     ordered = sorted(categories.values(), key=lambda item: (item.get("order", 999), item["id"]))
     for category in ordered:
-        bucket = sorted(by_category.get(category["id"], []), key=lambda item: (item["source_type"], titles[item["id"]], item["url"]))
+        # Follow the same curated order in both languages, independent of spelling.
+        bucket = by_category.get(category["id"], [])
         if not bucket:
             continue
         if use_english:
             label = english_label(category.get("label"), category["id"])
         else:
             label = category.get("zh_label") or category.get("label") or category["id"]
-        lines.append(f"        <DT><H3>{html.escape(label)}</H3>")
+        lines.append(f"        <DT><H3>{html.escape(label, quote=False)}</H3>")
         lines.append("        <DL><p>")
         by_type: dict[str, list[dict]] = defaultdict(list)
         for source in bucket:
             by_type[source["subdomain"]].append(source)
-        for subdomain in sorted(by_type, key=folder_labels.__getitem__):
-            lines.append(f"            <DT><H3>{html.escape(folder_labels[subdomain])}</H3>")
+        for subdomain in by_type:
+            lines.append(f"            <DT><H3>{html.escape(folder_labels[subdomain], quote=False)}</H3>")
             lines.append("            <DL><p>")
             for source in by_type[subdomain]:
                 label = titles[source["id"]]
@@ -238,7 +246,8 @@ def render_bookmarks(
                     scope = source["market_scope"]
                     separator = f" ({scope})" if use_english else f"（{scope}）"
                     label += region_labels.get(scope, separator)
-                title = html.escape(label)
+                # Edge can import &#x27; literally in bookmark text. Keep quotes in text nodes.
+                title = html.escape(label, quote=False)
                 url = html.escape(source["url"], quote=True)
                 lines.append(f'                <DT><A HREF="{url}">{title}</A>')
             lines.append("            </DL><p>")

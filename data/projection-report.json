@@ -2,7 +2,7 @@
   "audit": {
     "canonical_url_updates": 3,
     "new_public_candidates_admitted": 8,
-    "ownership_pending": 306,
+    "ownership_pending": 0,
     "removed_account_adjacent_entry": 1,
     "removed_sourceforge": 1,
     "reviewed_at": "2026-07-17"
@@ -15,11 +15,11 @@
     "public_rule": "Only reviewed public-safe sources with an explicit admission basis are projected here; official and secondary source types remain distinct."
   },
   "category_counts": {
-    "01_artificial_intelligence_computational_intelligence": 47,
-    "02_computer_science_software_engineering_information_systems": 37,
+    "01_artificial_intelligence_computational_intelligence": 49,
+    "02_computer_science_software_engineering_information_systems": 43,
     "03_data_graph_models_knowledge_organization": 21,
-    "04_mathematics_natural_sciences_foundational_research": 19,
-    "05_engineering_technology_hardware_industrial_systems": 24,
+    "04_mathematics_natural_sciences_foundational_research": 21,
+    "05_engineering_technology_hardware_industrial_systems": 23,
     "06_medicine_health_life_sciences": 13,
     "07_agriculture_environment_earth_systems": 8,
     "08_history_geography_civilization_studies": 12,
@@ -29,9 +29,9 @@
     "12_education_language_learning_lifelong_development": 15,
     "13_law_standards_public_services_compliance": 15,
     "14_governance_institutions_public_policy": 10,
-    "15_enterprises_products_industries_technology_ecosystems": 30,
-    "16_media_sports_entertainment_life_resources": 29,
-    "17_methodology_cognition_research_tools": 17
+    "15_enterprises_products_industries_technology_ecosystems": 29,
+    "16_media_sports_entertainment_life_resources": 21,
+    "17_methodology_cognition_research_tools": 18
   },
   "excluded_by_rule": {
     "account_or_local_host": 4,
@@ -46,22 +46,21 @@
     "Folder counts are export-parser counts and may differ from private browser folder-heading counts."
   ],
   "ownership_status_counts": {
-    "brand_verified": 21,
-    "legal_entity_verified": 8,
-    "needs_review": 306
+    "brand_verified": 328,
+    "legal_entity_verified": 8
   },
   "public_projection": {
     "html_export": "exports/research-engineering-bookmarks-public.html",
-    "html_folders": 98,
-    "html_links": 335,
-    "public_sources": 335,
+    "html_folders": 90,
+    "html_links": 336,
+    "public_sources": 336,
     "taxonomy_nodes": 18
   },
   "review_status_counts": {
-    "evidence_reviewed_2026_07_17": 26,
+    "evidence_reviewed_2026_07_17": 25,
     "evidence_reviewed_2026_08_15": 1,
-    "evidence_reviewed_2026_11_19": 2,
-    "legacy_public_review_ownership_pending": 306
+    "evidence_reviewed_2026_11_19": 1,
+    "evidence_reviewed_2026_12_20": 309
   },
   "schema_version": 1,
   "source_baseline": {
@@ -77,18 +76,18 @@
     "source_entries": 389
   },
   "source_type_counts": {
-    "canonical_repository": 8,
-    "community_reference": 1,
-    "official_documentation": 10,
-    "official_product_site": 31,
-    "primary_institutional_source": 38,
-    "public_knowledge_resource": 238,
-    "secondary_reference": 3,
-    "standards_body": 6
+    "canonical_repository": 5,
+    "community_reference": 9,
+    "official_documentation": 17,
+    "official_product_site": 151,
+    "primary_institutional_source": 94,
+    "public_knowledge_resource": 21,
+    "secondary_reference": 31,
+    "standards_body": 8
   },
   "url_health_counts": {
-    "automation_limited": 53,
-    "needs_follow_up": 4,
-    "reachable": 278
+    "automation_limited": 52,
+    "needs_follow_up": 1,
+    "reachable": 283
   }
 }

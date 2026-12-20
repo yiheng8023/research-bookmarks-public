@@ -16,7 +16,9 @@ Use **Download raw file** on the GitHub file page and save it with its `.html` e
 | Firefox | In the bookmarks library, choose **Import and Backup → Import Bookmarks from HTML**. [Mozilla Support](https://support.mozilla.org/en-US/kb/import-bookmarks-html-file) |
 | Safari on Mac | Use the **File** menu to import browsing data from a file. Menu wording varies by Safari version. [Apple Support](https://support.apple.com/guide/safari/ibrw9ffa6d10/mac) |
 
-If your browser has no HTML import option, open the downloaded file as a webpage, follow any link, and bookmark that site individually. Importing both editions into one profile can create duplicate bookmarks.
+The file targets the bookmarks bar. If your browser creates an import folder, move the numbered categories inside it to the bar. Importing both editions into one profile can create duplicates.
+
+If your browser has no HTML import option, open the downloaded file as a webpage, follow any link, and bookmark that site individually.
 
 ## 简体中文
 
@@ -27,7 +29,9 @@ If your browser has no HTML import option, open the downloaded file as a webpage
 - **Firefox**：管理书签 → 导入和备份 → 从 HTML 导入书签。
 - **macOS Safari**：在「文件」菜单中选择从文件导入浏览数据，菜单文字可能随版本变化。
 
-如果浏览器没有 HTML 导入选项，可以直接打开文件，点击所需网站并逐个收藏。同一配置文件中导入两版可能产生重复书签。
+文件已标记收藏夹栏。如果浏览器另建了导入文件夹，把里面的编号目录移到收藏夹栏即可。同一配置文件中导入两版可能产生重复书签。
+
+如果浏览器没有 HTML 导入选项，可以直接打开文件，点击所需网站并逐个收藏。
 
 ## Maintainers
 

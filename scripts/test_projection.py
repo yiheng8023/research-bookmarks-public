@@ -1,5 +1,6 @@
 """Regression checks for public bookmark exports using only public catalogue data."""
 import copy
+import re
 from unittest.mock import patch
 
 import build_public_bookmarks as builder
@@ -13,11 +14,19 @@ def main() -> None:
     rendered = builder.render_bookmarks(taxonomy, sources)
     english = builder.render_bookmarks(taxonomy, sources, language="en")
     for product in ["WorkBuddy", "Qoder", "TRAE"]:
-        assert product + "（国内版）" in rendered and product + "（国际版）" in rendered
-        assert product + " (Mainland China)" in english and product + " (International)" in english
-    assert "<H3>Coding agents</H3>" in english and ">Tencent Hunyuan</A>" in english
+        assert rendered.index(product + "（国内版）") < rendered.index(product + "（国际版）")
+        assert english.index(product + " (Mainland China)") < english.index(product + " (International)")
+    assert "<H3>Coding agents &amp; tools</H3>" in english and ">Tencent Hunyuan</A>" in english
+    # Folder boundaries and link order must not depend on localized display text.
+    structure = r'<H3\b|</DL>|<A HREF="[^"]+">'
+    assert re.findall(structure, rendered) == re.findall(structure, english)
+    for edition in (rendered, english):
+        assert edition.count('<H3 PERSONAL_TOOLBAR_FOLDER="true">') == 1
+        assert edition.count('<A HREF="https://pi.dev/">Pi Coding Agent</A>') == 1
+        assert ">Oxford Learner's Dictionaries</A>" in edition
+        assert ">Google Arts &amp; Culture</A>" in edition
     labels = builder.load_json(builder.DEFAULT_ENGLISH_LABELS)
-    del labels["subdomains"]["编程智能体"]
+    del labels["subdomains"]["AI 编程与工具"]
     try:
         builder.render_bookmarks(taxonomy, sources, language="en", english_labels=labels)
     except ValueError as exc:
@@ -40,6 +49,9 @@ def main() -> None:
         (dict(base, admission_basis="pending"), "admission basis"),
         (dict(base, admission_basis="reviewed_public_reference"), "admission basis"),
         (dict(base, evidence_links=[]), "requires an evidence link"),
+        (dict(base, ownership=dict(base["ownership"], evidence_links=["https://localhost/"])), "local"),
+        (dict(base, previous_urls=["https://localhost/"]), "local"),
+        (dict(base, url_health=dict(base["url_health"], final_url="https://localhost/")), "local"),
     ]:
         try:
             builder.validate_source(candidate, categories)

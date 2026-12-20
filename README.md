@@ -14,7 +14,7 @@ artifact.
 
 ## Current snapshot
 
-- Each edition contains the same 335 public links in 98 bookmark folders.
+- Both editions have 336 public links in the same order, across 17 categories and 72 subfolders.
 - The baseline naming, classification, ownership, and redundancy review is in
   [the catalogue audit](docs/catalog-audit-2026-07-17.md).
 
@@ -41,6 +41,9 @@ Run these commands only when the public catalogue changes:
 Edit `data/public-sources.json` and its `counts.public_sources` when adding or
 removing entries. Keep canonical titles clean and set `market_scope` for
 regional variants; browser exports automatically label same-named variants.
+Within each category, source order determines folder and link order in both editions.
+Use public HTTPS URLs without credentials for all links, including evidence,
+redirects and previous URLs. Omit non-HTTPS history rather than guessing an HTTPS URL.
 When adding a folder or a Chinese-only title, add its English label in
 `data/labels.en.json`. The build generates both editions from the same catalogue.
 
@@ -61,6 +64,10 @@ project repository. A third-party link needs an identifiable publisher or
 maintainer and enough evidence to judge its reliability for the intended use.
 Check the destination and purpose before admitting a source. The catalogue
 links to the source and leaves its content and assets with the publisher.
+
+`brand_verified` identifies the publisher, project or service brand from linked
+evidence. Only `legal_entity_verified` identifies a confirmed legal entity.
+URL health is a separate observation; automated access may be limited.
 
 Use a plain-text **To review** entry for a genuine coverage gap. Add the link
 to the shared catalogue once the admission review is complete.

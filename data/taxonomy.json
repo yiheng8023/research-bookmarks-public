@@ -5,128 +5,128 @@
     {
       "id": "00_workspace_common_entrypoints",
       "order": 0,
-      "label": "00 Workspace and common entrypoints",
-      "zh_label": "00_工作台与常用入口",
+      "label": "00 Quick access",
+      "zh_label": "00_工作台",
       "description": "Frequently used entrypoints for daily work and navigation."
     },
     {
       "id": "01_artificial_intelligence_computational_intelligence",
       "order": 1,
-      "label": "01 Artificial intelligence and computational intelligence",
-      "zh_label": "01_人工智能与计算智能",
+      "label": "01 AI",
+      "zh_label": "01_人工智能",
       "description": "AI models, platforms, agents, evaluations, and local model tooling."
     },
     {
       "id": "02_computer_science_software_engineering_information_systems",
       "order": 2,
-      "label": "02 Computer science, software engineering, and information systems",
-      "zh_label": "02_计算机科学、软件工程与信息系统",
-      "description": "Software engineering, programming, infrastructure, systems, and engineering practice."
+      "label": "02 Development & productivity",
+      "zh_label": "02_开发与办公",
+      "description": "Software development, engineering practice, office suites, collaboration and document tools."
     },
     {
       "id": "03_data_graph_models_knowledge_organization",
       "order": 3,
-      "label": "03 Data, graph models, and knowledge organization",
-      "zh_label": "03_数据、图模型与知识组织",
-      "description": "Data platforms, graphs, semantic resources, and knowledge organization."
+      "label": "03 Data & knowledge",
+      "zh_label": "03_数据与知识",
+      "description": "Databases, datasets, knowledge graphs, semantic resources and visualization."
     },
     {
       "id": "04_mathematics_natural_sciences_foundational_research",
       "order": 4,
-      "label": "04 Mathematics, natural sciences, and foundational research",
-      "zh_label": "04_数学、自然科学与基础研究",
+      "label": "04 Science & math",
+      "zh_label": "04_基础科学",
       "description": "Mathematics, papers, science references, and foundational research."
     },
     {
       "id": "05_engineering_technology_hardware_industrial_systems",
       "order": 5,
-      "label": "05 Engineering technology, hardware, and industrial systems",
-      "zh_label": "05_工程技术、硬件与工业系统",
+      "label": "05 Hardware & systems",
+      "zh_label": "05_硬件与系统",
       "description": "Hardware, electrical engineering, industrial systems, operating environments, and backup tooling."
     },
     {
       "id": "06_medicine_health_life_sciences",
       "order": 6,
-      "label": "06 Medicine, health, and life sciences",
-      "zh_label": "06_医学、健康与生命科学",
+      "label": "06 Health & life sciences",
+      "zh_label": "06_医学与健康",
       "description": "Medicine, public health, life sciences, and evidence-based references."
     },
     {
       "id": "07_agriculture_environment_earth_systems",
       "order": 7,
-      "label": "07 Agriculture, environment, and earth systems",
-      "zh_label": "07_农业、环境与地球系统",
-      "description": "Agriculture, climate, environment, geography, and earth systems."
+      "label": "07 Agriculture & environment",
+      "zh_label": "07_农业与环境",
+      "description": "Agriculture, food systems, climate, environment and energy."
     },
     {
       "id": "08_history_geography_civilization_studies",
       "order": 8,
-      "label": "08 History, geography, and civilization studies",
-      "zh_label": "08_历史、地理与文明研究",
+      "label": "08 History & geography",
+      "zh_label": "08_历史与地理",
       "description": "History, geography, maps, archives, and civilization studies."
     },
     {
       "id": "09_philosophy_language_literature_humanities",
       "order": 9,
-      "label": "09 Philosophy, language, literature, and humanities",
-      "zh_label": "09_哲学、语言、文学与人文",
+      "label": "09 Humanities & language",
+      "zh_label": "09_人文与语言",
       "description": "Humanities, philosophy, language, literature, and cultural references."
     },
     {
       "id": "10_social_sciences_economics_organization_studies",
       "order": 10,
-      "label": "10 Social sciences, economics, and organization studies",
-      "zh_label": "10_社会科学、经济与组织研究",
+      "label": "10 Society & economics",
+      "zh_label": "10_社科与经济",
       "description": "Social sciences, economics, organization studies, and public data."
     },
     {
       "id": "11_art_design_architecture_media_culture",
       "order": 11,
-      "label": "11 Art, design, architecture, media, and culture",
-      "zh_label": "11_艺术、设计、建筑、媒体与文化",
-      "description": "Design, art, architecture, media, and cultural resources."
+      "label": "11 Art & design",
+      "zh_label": "11_艺术与设计",
+      "description": "Design, typography, user experience, architecture and art collections."
     },
     {
       "id": "12_education_language_learning_lifelong_development",
       "order": 12,
-      "label": "12 Education, language learning, and lifelong development",
-      "zh_label": "12_教育、语言学习与终身发展",
+      "label": "12 Learning",
+      "zh_label": "12_教育与学习",
       "description": "Open courses, learning platforms, language learning, and personal development."
     },
     {
       "id": "13_law_standards_public_services_compliance",
       "order": 13,
-      "label": "13 Law, standards, public services, and compliance",
-      "zh_label": "13_法律、标准、公共服务与合规",
+      "label": "13 Law & standards",
+      "zh_label": "13_法律与标准",
       "description": "Laws, standards, compliance, public services, and official references."
     },
     {
       "id": "14_governance_institutions_public_policy",
       "order": 14,
-      "label": "14 Governance, institutions, and public policy",
-      "zh_label": "14_治理、机构与公共政策",
+      "label": "14 Institutions & policy",
+      "zh_label": "14_机构与政策",
       "description": "Government, policy, institutions, NGOs, and governance resources."
     },
     {
       "id": "15_enterprises_products_industries_technology_ecosystems",
       "order": 15,
-      "label": "15 Enterprises, products, industries, and technology ecosystems",
-      "zh_label": "15_企业、产品、产业与技术生态",
+      "label": "15 Tech & industry",
+      "zh_label": "15_科技与产业",
       "description": "Companies, products, industries, technology ecosystems, and market references."
     },
     {
       "id": "16_media_sports_entertainment_life_resources",
       "order": 16,
-      "label": "16 Media, sports, entertainment, and life resources",
-      "zh_label": "16_媒体、体育、娱乐与生活资源",
-      "description": "Media, sports, entertainment, life utilities, and general public resources."
+      "label": "16 Media & entertainment",
+      "zh_label": "16_媒体与娱乐",
+      "description": "Video, broadcasting, streaming, audio, sports and games."
     },
     {
       "id": "17_methodology_cognition_research_tools",
       "order": 17,
-      "label": "17 Methodology, cognition, and research tools",
-      "zh_label": "17_方法论、认知与研究工具",
-      "description": "Research methods, cognition, fact-checking, systems thinking, and methodology."
+      "label": "17 Research tools",
+      "zh_label": "17_研究工具",
+      "description": "Search, fact-checking, research methods, writing, reference management and systems thinking."
     }
   ]
 }
